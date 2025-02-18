@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../models/note.dart';
 import '../providers/note_provider.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tzData;
 
@@ -34,21 +34,21 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
   }
 
   Future<void> _scheduleNotification(Note note) async {
-    // Initialize timezone data if not already done
     tzData.initializeTimeZones();
-
-    // Convert the DateTime to TZDateTime
     var scheduledNotificationDateTime = tz.TZDateTime.from(note.reminderDate!, tz.local);
 
     var androidPlatformChannelSpecifics = AndroidNotificationDetails(
-      'your_channel_id',
-      'your_channel_name',
-      channelDescription: 'your_channel_description',
+      'your_channel_id', // Required: Channel ID
+      'your_channel_name', // Required: Channel Name
+      'your_channel_description', // Required: Channel Description
       importance: Importance.max,
       priority: Priority.high,
       ticker: 'ticker',
     );
-    var platformChannelSpecifics = NotificationDetails(android: androidPlatformChannelSpecifics);
+
+    var platformChannelSpecifics = NotificationDetails(
+      android: androidPlatformChannelSpecifics,
+    );
 
     await flutterLocalNotificationsPlugin.zonedSchedule(
       0,
