@@ -6,33 +6,39 @@ import '../widgets/note_item.dart';
 class GeneralNotesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final noteProvider = Provider.of<NoteProvider>(context);
     final generalNotes = noteProvider.generalNotes;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'General Notes',
-          style: TextStyle(
-            fontSize: 24,
+          'Quick Notes',
+          style: theme.textTheme.titleLarge?.copyWith(
+            color: theme.colorScheme.onPrimary,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
           ),
         ),
-        backgroundColor: Color(0xFF7A288A), // A deep, rich purple
+        centerTitle: true,
+        backgroundColor: theme.colorScheme.primary,
         elevation: 0,
         leading: GestureDetector(
-            onTap: (){Navigator.pop(context);},
-            child: const Icon(Icons.arrow_back, color: Colors.white,))
+          onTap: () {
+            Navigator.pop(context);
+          },
+          child: Icon(
+            Icons.arrow_back,
+            color: theme.colorScheme.onPrimary,
+          ),
+        ),
       ),
       body: ListView.builder(
         itemCount: generalNotes.length,
         itemBuilder: (ctx, index) {
-          // Pass the index to the NoteItem widget
           return NoteItem(
             note: generalNotes[index],
             isDiary: false,
-            index: index, // Index is used to alternate colors
+            index: index,
           );
         },
       ),
@@ -40,13 +46,13 @@ class GeneralNotesScreen extends StatelessWidget {
         onPressed: () {
           Navigator.of(context).pushNamed('/note-detail', arguments: {'isDiary': false});
         },
+        backgroundColor: theme.colorScheme.secondary,
+        elevation: 10,
         child: Icon(
           Icons.add,
           size: 30,
-          color: Colors.white,
+          color: theme.colorScheme.onSecondary,
         ),
-        backgroundColor: Color(0xFF9C27B0), // A deep, rich pink
-        elevation: 10,
       ),
     );
   }

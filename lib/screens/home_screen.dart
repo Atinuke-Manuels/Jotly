@@ -1,20 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:notepad_app/services/auth/auth_service.dart';
+import 'package:notepad_app/services/auth/login.dart';
 
 class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final auth = AuthService();
+
+    void signOut(){
+      auth.signOut();
+      Navigator.pushAndRemoveUntil( context,
+        MaterialPageRoute<void>(builder: (BuildContext context) => LoginScreen()),
+        ModalRoute. withName('/'),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'My Notepad',
+          'J O T L Y',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
           ),
         ),
-        backgroundColor: const Color(0xFF7A288A), // A deep, rich purple
+        centerTitle: true,
+        automaticallyImplyLeading: false,
+        backgroundColor: theme.primaryColor,
         elevation: 0,
+        actions: [
+          IconButton(onPressed: signOut, icon: Icon(Icons.logout_rounded, color: theme.colorScheme.secondary,))
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(24.0),
@@ -22,31 +39,30 @@ class HomeScreen extends StatelessWidget {
           children: [
             Expanded(
               child: SizedBox(
-                width: double.infinity, // This makes the button full width
+                width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pushNamed('/diary');
                   },
                   style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white, backgroundColor: Color(0xFF9C27B0),
+                    foregroundColor: Colors.white, backgroundColor: theme.primaryColor,
                     elevation: 10,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
+                    padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
-                        'My Diary',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                      Text(
+                        'My Journal',
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: theme.colorScheme.secondary,
                         ),
                       ),
-                      SizedBox(height: 10),
-                      BlinkingText('Click to add note'),
+                      const SizedBox(height: 10),
+                      BlinkingText('Tap to write entry',color: theme.colorScheme.secondary,),
                     ],
                   ),
                 ),
@@ -55,31 +71,30 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 20),
             Expanded(
               child: SizedBox(
-                width: double.infinity, // This makes the button full width
+                width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pushNamed('/general-notes');
                   },
                   style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white, backgroundColor: Color(0xFF7A288A),
+                    foregroundColor: theme.colorScheme.primary, backgroundColor: theme.colorScheme.secondary,
                     elevation: 10,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
+                    padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
-                        'General Notes',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                      Text(
+                        'Quick Notes',
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: theme.colorScheme.primary,
                         ),
                       ),
-                      SizedBox(height: 10),
-                      BlinkingText('Click to add note'),
+                      const SizedBox(height: 10),
+                      BlinkingText('Tap to jot down', color: theme.colorScheme.primary,),
                     ],
                   ),
                 ),
@@ -94,8 +109,9 @@ class HomeScreen extends StatelessWidget {
 
 class BlinkingText extends StatefulWidget {
   final String text;
+  final Color color; // New color parameter
 
-  BlinkingText(this.text);
+  const BlinkingText(this.text, {required this.color, Key? key}) : super(key: key);
 
   @override
   _BlinkingTextState createState() => _BlinkingTextState();
@@ -108,9 +124,9 @@ class _BlinkingTextState extends State<BlinkingText> with SingleTickerProviderSt
   void initState() {
     super.initState();
     _animationController = AnimationController(
-      duration: const Duration(milliseconds: 10000),
+      duration: const Duration(milliseconds: 1000),
       vsync: this,
-    )..repeat();
+    )..repeat(reverse: true);
   }
 
   @override
@@ -122,14 +138,15 @@ class _BlinkingTextState extends State<BlinkingText> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return FadeTransition(
-      opacity: Tween<double>(begin: 0.0, end: 1.0).animate(_animationController),
+      opacity: _animationController,
       child: Text(
         widget.text,
         style: TextStyle(
           fontSize: 18,
-          color: Colors.white,
+          color: widget.color, // Use the color from parameter
         ),
       ),
     );
   }
 }
+

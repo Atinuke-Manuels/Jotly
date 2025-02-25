@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
@@ -19,6 +20,10 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
   final _contentController = TextEditingController();
   DateTime? _reminderDate;
 
+  String? getUserId() {
+    return FirebaseAuth.instance.currentUser?.uid;
+  }
+
   FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
   @override
@@ -37,7 +42,7 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
     tzData.initializeTimeZones();
     var scheduledNotificationDateTime = tz.TZDateTime.from(note.reminderDate!, tz.local);
 
-    var androidPlatformChannelSpecifics = AndroidNotificationDetails(
+    var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
       'your_channel_id', // Required: Channel ID
       'your_channel_name', // Required: Channel Name
       'your_channel_description', // Required: Channel Description
@@ -64,12 +69,21 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
   void _saveNote(BuildContext context, bool isDiary, String id) {
     if (_titleController.text.isEmpty || _contentController.text.isEmpty) return;
 
+    final currentUser = FirebaseAuth.instance.currentUser;
+    if (currentUser == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("User not logged in")),
+      );
+      return;
+    }
+
     final updatedNote = Note(
       id: id,
       title: _titleController.text,
       content: _contentController.text,
       date: DateTime.now(),
       reminderDate: _reminderDate,
+      userId: currentUser.uid,
     );
 
     Provider.of<NoteProvider>(context, listen: false).updateNote(id, updatedNote, isDiary);
@@ -96,14 +110,15 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isDiary ? 'Edit Diary Entry' : 'Edit Note', style: TextStyle(color: Colors.white),),
-        backgroundColor: Color(0xFF7A288A),
+        title: Text(isDiary ? 'Edit Diary Entry' : 'Edit Note', style: const TextStyle(color: Colors.white)),
+        backgroundColor: const Color(0xFF7A288A),
         leading: GestureDetector(
-            onTap: (){Navigator.pop(context);},
-            child: const Icon(Icons.arrow_back, color: Colors.white,)),// Matching the purple theme
+          onTap: () => Navigator.pop(context),
+          child: const Icon(Icons.arrow_back, color: Colors.white),
+        ),
         actions: [
           IconButton(
-            icon: Icon(Icons.save),
+            icon: const Icon(Icons.save),
             onPressed: () => _saveNote(context, isDiary, id),
             color: Colors.white,
           ),
@@ -118,33 +133,29 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
               controller: _titleController,
               decoration: InputDecoration(
                 labelText: 'Title',
-                labelStyle: TextStyle(color: Color(0xFF7A288A)), // Matching the purple theme
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                labelStyle: const TextStyle(color: Color(0xFF7A288A)),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFF9C27B0)), // A lighter purple
+                  borderSide: const BorderSide(color: Color(0xFF9C27B0)),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             TextField(
               controller: _contentController,
               maxLines: 8,
               decoration: InputDecoration(
                 labelText: 'Content',
-                labelStyle: TextStyle(color: Color(0xFF7A288A)), // Matching the purple theme
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                labelStyle: const TextStyle(color: Color(0xFF7A288A)),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xFF9C27B0)), // A lighter purple
+                  borderSide: const BorderSide(color: Color(0xFF9C27B0)),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -152,7 +163,7 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
                   _reminderDate == null
                       ? 'No Reminder Set'
                       : 'Reminder: ${DateFormat.yMMMd().format(_reminderDate!).toString()}',
-                  style: TextStyle(color: Color(0xFF7A288A)), // Matching the purple theme
+                  style: const TextStyle(color: Color(0xFF7A288A)),
                 ),
                 TextButton(
                   onPressed: () {
@@ -168,12 +179,10 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
                       });
                     });
                   },
-                  child: Text('Set Reminder'),
+                  child: const Text('Set Reminder'),
                   style: TextButton.styleFrom(
-                    foregroundColor: Color(0xFF9C27B0), textStyle: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    foregroundColor: const Color(0xFF9C27B0),
+                    textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],

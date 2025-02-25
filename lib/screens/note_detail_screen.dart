@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -19,17 +20,17 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
   final _contentController = TextEditingController();
   DateTime? _reminderDate;
 
+  String? getUserId() => FirebaseAuth.instance.currentUser?.uid;
+
   FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
   @override
   void initState() {
     super.initState();
-
     const AndroidInitializationSettings initializationSettingsAndroid =
     AndroidInitializationSettings('@mipmap/ic_launcher');
     const InitializationSettings initializationSettings =
     InitializationSettings(android: initializationSettingsAndroid);
-
     flutterLocalNotificationsPlugin.initialize(initializationSettings);
   }
 
@@ -37,7 +38,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
     tzData.initializeTimeZones();
     var scheduledNotificationDateTime = tz.TZDateTime.from(note.reminderDate!, tz.local);
 
-    var androidPlatformChannelSpecifics = AndroidNotificationDetails(
+    var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
       'your_channel_id', // Required: Channel ID
       'your_channel_name', // Required: Channel Name
       'your_channel_description', // Required: Channel Description
@@ -61,9 +62,16 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
     );
   }
 
-
   void _saveNote(BuildContext context, bool isDiary) {
     if (_titleController.text.isEmpty || _contentController.text.isEmpty) return;
+
+    final currentUser = FirebaseAuth.instance.currentUser;
+    if (currentUser == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("User not logged in")),
+      );
+      return;
+    }
 
     final newNote = Note(
       id: DateTime.now().toString(),
@@ -71,6 +79,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
       content: _contentController.text,
       date: DateTime.now(),
       reminderDate: _reminderDate,
+      userId: currentUser.uid,
     );
 
     Provider.of<NoteProvider>(context, listen: false).addNote(newNote, isDiary);
@@ -78,36 +87,32 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
     if (_reminderDate != null) {
       _scheduleNotification(newNote);
     }
-
     Navigator.of(context).pop();
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final arguments = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>?;
     final isDiary = arguments != null ? arguments['isDiary'] as bool : false;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          isDiary ? 'New Diary Entry' : 'New Note',
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
+        title: Text(isDiary ? 'New Diary Entry' : 'New Note'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
         ),
-        backgroundColor: Color(0xFF7A288A), // Match the theme color
-        elevation: 0,
-        leading: GestureDetector(
-            onTap: (){Navigator.pop(context);},
-            child: const Icon(Icons.arrow_back, color: Colors.white,)),
         actions: [
           IconButton(
-            icon: Icon(Icons.save, color: Colors.white,),
+            icon: const Icon(Icons.save),
             onPressed: () => _saveNote(context, isDiary),
           ),
         ],
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -119,9 +124,8 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                style: TextStyle(fontSize: 18),
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               TextField(
                 controller: _contentController,
                 maxLines: 8,
@@ -131,9 +135,8 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                style: TextStyle(fontSize: 18),
               ),
-              SizedBox(height: 24),
+              const SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -141,7 +144,6 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                     _reminderDate == null
                         ? 'No Reminder Set'
                         : 'Reminder: ${DateFormat.yMMMd().format(_reminderDate!)}',
-                    style: TextStyle(fontSize: 16),
                   ),
                   TextButton(
                     onPressed: () {
@@ -157,12 +159,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                         });
                       });
                     },
-                    child: Text(
-                      'Set Reminder',
-                      style: TextStyle(
-                        color: Color(0xFF7A288A), // Match the theme color
-                      ),
-                    ),
+                    child: const Text('Set Reminder'),
                   ),
                 ],
               ),
