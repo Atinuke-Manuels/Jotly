@@ -74,8 +74,8 @@ class NoteProvider with ChangeNotifier {
     String userId = FirebaseAuth.instance.currentUser?.uid ?? '';
 
     if (await _isConnected()) {
-      _diaryNotes = await _firebaseService.fetchNotesFromFirebase(userId, true);
-      _generalNotes = await _firebaseService.fetchNotesFromFirebase(userId, false);
+      _diaryNotes = await _firebaseService.fetchNotesFromFirebase(true);
+      _generalNotes = await _firebaseService.fetchNotesFromFirebase(false);
     } else {
       _diaryNotes = await _localStorage.loadNotes(isDiary: true);
       _generalNotes = await _localStorage.loadNotes(isDiary: false);

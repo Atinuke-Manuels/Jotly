@@ -17,7 +17,7 @@ class SplashScreen extends StatelessWidget {
             Icon(Icons.book, size: 100, color: theme.colorScheme.primary),
             const SizedBox(height: 20),
             const Text(
-              'My Notepad',
+              'J O T L Y',
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),

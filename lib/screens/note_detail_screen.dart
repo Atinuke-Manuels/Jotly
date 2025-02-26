@@ -98,7 +98,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isDiary ? 'New Diary Entry' : 'New Note'),
+        title: Text(isDiary ? 'New Journal Entry' : 'New Note'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),

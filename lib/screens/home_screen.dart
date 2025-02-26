@@ -7,6 +7,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final auth = AuthService();
+    // final username = auth.currentUser?.displayName;
 
     void signOut(){
       auth.signOut();
@@ -19,7 +20,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'J O T L Y',
+          "J O T L Y",
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,

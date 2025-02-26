@@ -9,6 +9,11 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final _storage = const FlutterSecureStorage();
   final ShowMessage message = ShowMessage();
+  User? currentUser;
+
+  AuthService() {
+    currentUser = _auth.currentUser;
+  }
 
   // Sign Up
   Future<String?> signUp(String username, String email, String password, BuildContext context) async {
@@ -89,6 +94,10 @@ class AuthService {
         password: password,
       );
 
+      if (userCredential.user == null) {
+        return "Authentication failed. Please try again.";
+      }
+
       if (!userCredential.user!.emailVerified) {
         Navigator.pushReplacementNamed(context, '/verify-email');
         return "Redirecting to email verification...";
@@ -109,9 +118,10 @@ class AuthService {
       }
       return errorMessage;
     } catch (e) {
-      return 'An unexpected error occurred. Please try again.';
+      return 'An unexpected error occurred: ${e.toString()}';
     }
   }
+
 
 
   // Check Authentication Status
