@@ -9,6 +9,7 @@ class VerifyEmailScreen extends StatelessWidget {
       // appBar: AppBar(title: const Text("Verify Email"), centerTitle: true,automaticallyImplyLeading: false,),
       body: Center(
         child: Card(
+          color: theme.colorScheme.background,
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Column(
@@ -17,7 +18,7 @@ class VerifyEmailScreen extends StatelessWidget {
                 Text(
                   'VERIFY YOUR EMAIL',
                   style: theme.textTheme.titleLarge?.copyWith(
-                    color: theme.colorScheme.primary,
+                    // color: theme.colorScheme.primary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -29,7 +30,8 @@ class VerifyEmailScreen extends StatelessWidget {
                     FirebaseAuth.instance.signOut();
                     Navigator.pushReplacementNamed(context, '/login');
                   },
-                  child: const Text("Already Verified? Login"),
+                  child: Text("Already Verified? Login", style: TextStyle(
+                          color: Theme.of(context).colorScheme.tertiary)),
                 ),
               ],
             ),

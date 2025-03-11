@@ -98,14 +98,14 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isDiary ? 'New Journal Entry' : 'New Note'),
+        title: Text(isDiary ? 'New Journal Entry' : 'New Note', style: TextStyle(color: theme.colorScheme.tertiary),),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: Icon(Icons.arrow_back, color: theme.colorScheme.tertiary),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.save),
+            icon: Icon(Icons.save, color: theme.colorScheme.tertiary),
             onPressed: () => _saveNote(context, isDiary),
           ),
         ],
@@ -120,6 +120,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                 controller: _titleController,
                 decoration: InputDecoration(
                   labelText: 'Title',
+                  labelStyle: TextStyle(color: theme.colorScheme.tertiary),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -131,6 +132,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                 maxLines: 8,
                 decoration: InputDecoration(
                   labelText: 'Content',
+                  labelStyle: TextStyle(color: theme.colorScheme.tertiary),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -144,6 +146,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                     _reminderDate == null
                         ? 'No Reminder Set'
                         : 'Reminder: ${DateFormat.yMMMd().format(_reminderDate!)}',
+                        style: TextStyle(color: theme.colorScheme.tertiary)
                   ),
                   TextButton(
                     onPressed: () {
@@ -159,7 +162,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                         });
                       });
                     },
-                    child: const Text('Set Reminder'),
+                    child: Text('Set Reminder', style: TextStyle(color: theme.colorScheme.tertiary),),
                   ),
                 ],
               ),

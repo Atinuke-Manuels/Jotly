@@ -65,12 +65,13 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Card(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             elevation: 4,
+            color: theme.colorScheme.background,
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
                   Text('L O G I N', style: theme.textTheme.titleLarge?.copyWith(
-                    color: theme.colorScheme.primary,
+                    // color: theme.colorScheme.tertiary,
                     fontWeight: FontWeight.bold,
                   ),),
                   const SizedBox(height: 40,),
@@ -82,19 +83,25 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         TextFormField(
                           controller: _usernameController,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             labelText: "Username",
+                            labelStyle: TextStyle(
+                                color: theme.colorScheme.onPrimaryFixed),
                             border: OutlineInputBorder(),
                             filled: true,
                             fillColor: Colors.white,
                           ),
                           validator: (val) => val == null || val.isEmpty ? "Enter your username" : null,
+                          style: TextStyle(
+                              color: theme.colorScheme.onPrimaryFixed),
                         ),
                         const SizedBox(height: 12),
                         TextFormField(
                           controller: _passwordController,
                           decoration: InputDecoration(
                             labelText: "Password",
+                            labelStyle: TextStyle(
+                                color: theme.colorScheme.onPrimaryFixed),
                             border: OutlineInputBorder(),
                             filled: true,
                             fillColor: Colors.white,
@@ -109,13 +116,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           obscureText: _obscurePassword,
                           validator: (val) => val != null && val.length >= 6 ? null : "Password must be at least 6 characters",
+                          style: TextStyle(
+                              color: theme.colorScheme.onPrimaryFixed),
                         ),
                         SizedBox(height: 10),
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
                             onPressed: () => Navigator.pushNamed(context, '/forgot-password'),
-                            child: Text("Forgot Password?", style: TextStyle(color: Theme.of(context).colorScheme.primary)),
+                            child: Text("Forgot Password?", style: TextStyle(color: Theme.of(context).colorScheme.tertiary)),
                           ),
                         ),
                         const SizedBox(height: 20),
@@ -135,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             Text("Don't have an account?"),
                             TextButton(
                               onPressed: () => Navigator.pushReplacementNamed(context, '/signup'),
-                              child: Text("Sign Up", style: TextStyle(color: Theme.of(context).colorScheme.primary)),
+                              child: Text("Sign Up", style: TextStyle(color: Theme.of(context).colorScheme.tertiary)),
                             ),
                           ],
                         ),

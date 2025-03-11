@@ -1,94 +1,122 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AppThemes {
-  // Light Theme (Light Olive & Dark Olive)
+  // Light Theme (Soft Teal & Peach)
   static final ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
-    primaryColor: const Color(0xFF556B2F), // Dark Olive
-    colorScheme: const ColorScheme.light(
-      primary: Color(0xFF556B2F), // Dark Olive
-      secondary: Color(0xFF9ACD32), // Light Olive
-      surface: Colors.white,
-    ),
+    primaryColor: const Color(0xFF4A9D9C), // Teal
+    colorScheme: ColorScheme.light(
+        primary: Color(0xFF4A9D9C), // Teal
+        secondary: Color(0xFFF7C59F), // Soft Peach
+        tertiary: Color(0xFF92B4F4), // Soft Blue
+        surface: Colors.white,
+        background: Color.fromARGB(255, 213, 245, 244),
+        error: Color(0xFFE76F51),
+        onSecondaryFixed: Colors.grey[200],
+        onPrimaryFixed: Colors.grey[300]),
     appBarTheme: const AppBarTheme(
-      color: Color(0xFF556B2F), // Dark Olive
+      color: Color(0xFF4A9D9C), // Teal
       elevation: 0,
       iconTheme: IconThemeData(color: Colors.white),
       titleTextStyle: TextStyle(
         color: Colors.white,
-        fontSize: 24,
-        fontWeight: FontWeight.bold,
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+    cardTheme: CardTheme(
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        foregroundColor: Colors.white, backgroundColor: Color(0xFF556B2F),
-        elevation: 8,
+        foregroundColor: Colors.white,
+        backgroundColor: Color(0xFF4A9D9C),
+        elevation: 4,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
       ),
     ),
+    fontFamily: 'Nunito',
     textTheme: const TextTheme(
       titleLarge: TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.bold,
-        color: Colors.black87,
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+        color: Color(0xFF2D3142),
       ),
       bodyLarge: TextStyle(
         fontSize: 16,
-        color: Colors.black87,
+        color: Color(0xFF4F4F4F),
       ),
       bodyMedium: TextStyle(
         fontSize: 14,
-        color: Colors.black87,
+        color: Color(0xFF4F4F4F),
       ),
     ),
   );
 
-  // Dark Theme (Dark Blue-Gray & Light Blue-Gray)
+
+
+
+  // Dark Theme (Deep Blue-Purple & Lavender)
   static final ThemeData darkTheme = ThemeData(
     brightness: Brightness.dark,
-    primaryColor: const Color(0xFF37474F), // Dark Blue-Gray
-    colorScheme: const ColorScheme.dark(
-      primary: Color(0xFF37474F), // Dark Blue-Gray
-      secondary: Color(0xFFB0BEC5), // Light Blue-Gray
-      surface: Color(0xFF263238),
-    ),
+    primaryColor: const Color(0xFF6247AA), // Deep Purple
+    colorScheme: ColorScheme.dark(
+        primary: Color(0xFF6247AA), // Deep Purple
+        secondary: Color(0xFFBDB2FF), // Lavender
+        tertiary: Color(0xFF62BFED), // Light Blue
+        surface: Color(0xFF2D2A40),
+        background: Colors.grey[600],
+        error: Color(0xFFF28B82),
+        onSecondaryFixed: Colors.blueGrey[200],
+        onPrimaryFixed: Colors.blueGrey[300]),
     appBarTheme: const AppBarTheme(
-      color: Color(0xFF1E1E1E),
+      color: Color(0xFF2D2A40),
       elevation: 0,
       iconTheme: IconThemeData(color: Colors.white),
       titleTextStyle: TextStyle(
         color: Colors.white,
-        fontSize: 24,
-        fontWeight: FontWeight.bold,
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+    cardTheme: CardTheme(
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        foregroundColor: Colors.white, backgroundColor: Color(0xFF37474F),
-        elevation: 8,
+        foregroundColor: Colors.white,
+        backgroundColor: Color(0xFF6247AA),
+        elevation: 4,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
       ),
     ),
+    fontFamily: 'Nunito',
     textTheme: const TextTheme(
       titleLarge: TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.bold,
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
         color: Colors.white,
       ),
       bodyLarge: TextStyle(
         fontSize: 16,
-        color: Colors.white,
+        color: Color(0xFFEAEAEA),
       ),
       bodyMedium: TextStyle(
         fontSize: 14,
-        color: Colors.white,
+        color: Color(0xFFEAEAEA),
       ),
     ),
   );

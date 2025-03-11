@@ -24,23 +24,25 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
     return FirebaseAuth.instance.currentUser?.uid;
   }
 
-  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
   @override
   void initState() {
     super.initState();
 
     const AndroidInitializationSettings initializationSettingsAndroid =
-    AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings('@mipmap/ic_launcher');
     const InitializationSettings initializationSettings =
-    InitializationSettings(android: initializationSettingsAndroid);
+        InitializationSettings(android: initializationSettingsAndroid);
 
     flutterLocalNotificationsPlugin.initialize(initializationSettings);
   }
 
   Future<void> _scheduleNotification(Note note) async {
     tzData.initializeTimeZones();
-    var scheduledNotificationDateTime = tz.TZDateTime.from(note.reminderDate!, tz.local);
+    var scheduledNotificationDateTime =
+        tz.TZDateTime.from(note.reminderDate!, tz.local);
 
     var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
       'your_channel_id', // Required: Channel ID
@@ -62,12 +64,14 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
       scheduledNotificationDateTime,
       platformChannelSpecifics,
       androidAllowWhileIdle: true,
-      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
     );
   }
 
   void _saveNote(BuildContext context, bool isDiary, String id) {
-    if (_titleController.text.isEmpty || _contentController.text.isEmpty) return;
+    if (_titleController.text.isEmpty || _contentController.text.isEmpty)
+      return;
 
     final currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser == null) {
@@ -86,7 +90,8 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
       userId: currentUser.uid,
     );
 
-    Provider.of<NoteProvider>(context, listen: false).updateNote(id, updatedNote, isDiary);
+    Provider.of<NoteProvider>(context, listen: false)
+        .updateNote(id, updatedNote, isDiary);
 
     if (_reminderDate != null) {
       _scheduleNotification(updatedNote);
@@ -97,7 +102,9 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final arguments = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>?;
+    final theme = Theme.of(context);
+    final arguments =
+        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>?;
     final id = arguments!['id'];
     final title = arguments['title'];
     final content = arguments['content'];
@@ -110,15 +117,16 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isDiary ? 'Edit Diary Entry' : 'Edit Note', style: const TextStyle(color: Colors.white)),
-        backgroundColor: const Color(0xFF7A288A),
+        title: Text(isDiary ? 'Edit Diary Entry' : 'Edit Note',
+            style:TextStyle(color: theme.colorScheme.tertiary)),
+        // backgroundColor: const Color(0xFF7A288A),
         leading: GestureDetector(
           onTap: () => Navigator.pop(context),
-          child: const Icon(Icons.arrow_back, color: Colors.white),
+          child: Icon(Icons.arrow_back, color: theme.colorScheme.tertiary),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.save),
+            icon:  Icon(Icons.save, color: theme.colorScheme.tertiary),
             onPressed: () => _saveNote(context, isDiary, id),
             color: Colors.white,
           ),
@@ -132,11 +140,12 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
             TextField(
               controller: _titleController,
               decoration: InputDecoration(
-                labelText: 'Title',
-                labelStyle: const TextStyle(color: Color(0xFF7A288A)),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: const BorderSide(color: Color(0xFF9C27B0)),
+                  borderSide: BorderSide(
+                    color: theme.colorScheme.primary,
+                  ),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -146,11 +155,12 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
               controller: _contentController,
               maxLines: 8,
               decoration: InputDecoration(
-                labelText: 'Content',
-                labelStyle: const TextStyle(color: Color(0xFF7A288A)),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: const BorderSide(color: Color(0xFF9C27B0)),
+                  borderSide: BorderSide(
+                    color: theme.colorScheme.primary,
+                  ),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -163,7 +173,9 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
                   _reminderDate == null
                       ? 'No Reminder Set'
                       : 'Reminder: ${DateFormat.yMMMd().format(_reminderDate!).toString()}',
-                  style: const TextStyle(color: Color(0xFF7A288A)),
+                  style: TextStyle(
+                    color: theme.colorScheme.tertiary,
+                  ),
                 ),
                 TextButton(
                   onPressed: () {
@@ -181,8 +193,9 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
                   },
                   child: const Text('Set Reminder'),
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF9C27B0),
-                    textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    foregroundColor: theme.colorScheme.tertiary,
+                    textStyle: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],

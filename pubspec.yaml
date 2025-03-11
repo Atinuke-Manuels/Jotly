@@ -47,6 +47,8 @@ dependencies:
   share_plus: ^10.1.4
   flutter_secure_storage: ^9.2.4
   firebase_auth:
+  google_fonts: ^6.2.1
+
 
 dev_dependencies:
   flutter_test:

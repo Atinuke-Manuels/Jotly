@@ -33,13 +33,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text('RESET PASSWORD', style: theme.textTheme.titleLarge?.copyWith(
-                color: theme.colorScheme.primary,
+                // color: theme.colorScheme.primary,
                 fontWeight: FontWeight.bold,
               ),),
               const SizedBox(height: 40,),
               Card(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 elevation: 4,
+                color: theme.colorScheme.background,
                 child: Padding(
                   padding: EdgeInsets.all(16),
                   child: Column(
@@ -49,11 +50,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       SizedBox(height: 12),
                       TextField(
                         controller: _emailController,
-                        decoration: const InputDecoration(
+                        decoration:  InputDecoration(
                           labelText: "Email",
+                          labelStyle: TextStyle(color: theme.colorScheme.onPrimaryFixed),
                           border: OutlineInputBorder(),
                         ),
                         keyboardType: TextInputType.emailAddress,
+                        style:
+                            TextStyle(color: theme.colorScheme.onPrimaryFixed),
                       ),
                       SizedBox(height: 20),
                       ElevatedButton(
@@ -72,7 +76,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           Text("Remember your password?"),
                           TextButton(
                             onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
-                            child: Text("Log in", style: TextStyle(color: Theme.of(context).colorScheme.primary)),
+                            child: Text("Log in", style: TextStyle(color: Theme.of(context).colorScheme.tertiary)),
                           ),
                         ],
                       ),

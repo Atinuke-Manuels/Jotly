@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
         ),
         centerTitle: true,
         automaticallyImplyLeading: false,
-        backgroundColor: theme.primaryColor,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
           IconButton(onPressed: signOut, icon: Icon(Icons.logout_rounded, color: theme.colorScheme.secondary,))

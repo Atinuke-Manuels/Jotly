@@ -67,7 +67,7 @@ class _MyAppState extends State<MyApp> {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Jotly',
-        theme: AppThemes.lightTheme,
+        theme: AppThemes.darkTheme,
         darkTheme: AppThemes.darkTheme,
         themeMode: ThemeMode.system,
         home: _initialScreen,

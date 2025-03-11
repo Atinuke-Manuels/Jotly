@@ -166,8 +166,10 @@ class NoteItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final bgColor = index.isEven
-        ? theme.colorScheme.secondary.withValues(alpha: (0.1 * 255))
-        : theme.colorScheme.secondary.withValues(alpha: (0.2 * 555));    final textColor = theme.textTheme.bodyLarge?.color;
+        ? theme.colorScheme.onPrimaryFixed // ~27% opacity - more visible
+        : theme.colorScheme.secondary; // Using tertiary color for better contrast
+        final textColor = index.isEven ? theme.textTheme.bodyLarge?.color : theme.colorScheme.primary;
+        final titleTextColor = index.isEven ? theme.textTheme.titleLarge?.color : theme.colorScheme.primary;
     return Card(
       color: bgColor,
       elevation: 4,
@@ -196,12 +198,12 @@ class NoteItem extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               note.title,
-              style: theme.textTheme.titleLarge,
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: titleTextColor),
             ),
             const SizedBox(height: 4),
             Text(
               note.content,
-              style: theme.textTheme.bodyLarge,
+              style: TextStyle(color: textColor),
             ),
             const SizedBox(height: 8),
             Row(

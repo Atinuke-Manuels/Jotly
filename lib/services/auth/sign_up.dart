@@ -55,7 +55,7 @@ class _SignupScreenState extends State<SignupScreen> {
               Text(
                 'S I G N   U P',
                 style: theme.textTheme.titleLarge?.copyWith(
-                  color: theme.colorScheme.primary,
+                  // color: theme.colorScheme.primary,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -63,6 +63,7 @@ class _SignupScreenState extends State<SignupScreen> {
               Card(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 elevation: 4,
+                color: theme.colorScheme.background,
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Form(
@@ -75,29 +76,38 @@ class _SignupScreenState extends State<SignupScreen> {
                           controller: _usernameController,
                           decoration: InputDecoration(
                             labelText: "Username",
+                            labelStyle: TextStyle(
+                                color: theme.colorScheme.onPrimaryFixed),
                             border: OutlineInputBorder(),
                             filled: true,
                             fillColor: Colors.white,
                           ),
                           validator: (val) => val == null || val.isEmpty ? "Enter a username" : null,
+                          style: TextStyle(color: theme.colorScheme.onPrimaryFixed),
                         ),
                         SizedBox(height: 12),
                         TextFormField(
                           controller: _emailController,
                           decoration: InputDecoration(
                             labelText: "Email",
+                            labelStyle: TextStyle(
+                                color: theme.colorScheme.onPrimaryFixed),
                             border: OutlineInputBorder(),
                             filled: true,
                             fillColor: Colors.white,
                           ),
                           keyboardType: TextInputType.emailAddress,
                           validator: (val) => val != null && val.contains('@') ? null : "Enter a valid email",
+                          style: TextStyle(
+                              color: theme.colorScheme.onPrimaryFixed),
                         ),
                         SizedBox(height: 12),
                         TextFormField(
                           controller: _passwordController,
                           decoration: InputDecoration(
                             labelText: "Password",
+                            labelStyle: TextStyle(
+                                color: theme.colorScheme.onPrimaryFixed),
                             border: OutlineInputBorder(),
                             filled: true,
                             fillColor: Colors.white,
@@ -115,6 +125,8 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           obscureText: _obscurePassword,
                           validator: (val) => val != null && val.length >= 6 ? null : "Password must be at least 6 characters",
+                          style: TextStyle(
+                              color: theme.colorScheme.onPrimaryFixed),
                         ),
                         SizedBox(height: 20),
                         ElevatedButton(
@@ -140,7 +152,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
                               child: Text(
                                 "Log in",
-                                style: TextStyle(color: Theme.of(context).colorScheme.primary),
+                                style: TextStyle(color: Theme.of(context).colorScheme.tertiary),
                               ),
                             ),
                           ],
