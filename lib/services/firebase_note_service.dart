@@ -39,8 +39,8 @@ Future<List<Note>> fetchNotesFromFirebase(bool isDiary) async {
     final querySnapshot = await _firestore.collection(collectionPath).get();
 
     // Debug: Print the collection path and number of documents fetched
-    print("Fetching notes from: $collectionPath");
-    print("Query result: ${querySnapshot.docs.length} documents found");
+    // print("Fetching notes from: $collectionPath");
+    // print("Query result: ${querySnapshot.docs.length} documents found");
 
     // Map the documents to Note objects
     return querySnapshot.docs
