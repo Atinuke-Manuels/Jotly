@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:notepad_app/widgets/custom_textfield.dart';
 import 'auth_service.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -8,11 +9,10 @@ class SignupScreen extends StatefulWidget {
 
 class _SignupScreenState extends State<SignupScreen> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _usernameController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  final _usernameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
 
-  bool _obscurePassword = true;
   bool loading = false;
   String errorMessage = '';
 
@@ -32,21 +32,19 @@ class _SignupScreenState extends State<SignupScreen> {
     );
 
     setState(() => loading = false);
-
     if (result == null) {
-      // Success: Navigate to email verification screen
       Navigator.pushReplacementNamed(context, '/verify-email');
     } else {
-      // Error: Display error message
       setState(() => errorMessage = result);
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
+      backgroundColor: theme.colorScheme.surface,
       body: Center(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(16),
@@ -54,14 +52,13 @@ class _SignupScreenState extends State<SignupScreen> {
             children: [
               Text(
                 'S I G N   U P',
-                style: theme.textTheme.titleLarge?.copyWith(
-                  // color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: theme.textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 40),
               Card(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
                 elevation: 4,
                 color: theme.colorScheme.background,
                 child: Padding(
@@ -72,61 +69,30 @@ class _SignupScreenState extends State<SignupScreen> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        TextFormField(
+                        CustomTextField(
                           controller: _usernameController,
-                          decoration: InputDecoration(
-                            labelText: "Username",
-                            labelStyle: TextStyle(
-                                color: theme.colorScheme.onPrimaryFixed),
-                            border: OutlineInputBorder(),
-                            filled: true,
-                            fillColor: Colors.white,
-                          ),
-                          validator: (val) => val == null || val.isEmpty ? "Enter a username" : null,
-                          style: TextStyle(color: theme.colorScheme.onPrimaryFixed),
+                          label: "Username",
+                          validator: (val) => val == null || val.isEmpty
+                              ? "Enter a username"
+                              : null,
                         ),
                         SizedBox(height: 12),
-                        TextFormField(
+                        CustomTextField(
                           controller: _emailController,
-                          decoration: InputDecoration(
-                            labelText: "Email",
-                            labelStyle: TextStyle(
-                                color: theme.colorScheme.onPrimaryFixed),
-                            border: OutlineInputBorder(),
-                            filled: true,
-                            fillColor: Colors.white,
-                          ),
-                          keyboardType: TextInputType.emailAddress,
-                          validator: (val) => val != null && val.contains('@') ? null : "Enter a valid email",
-                          style: TextStyle(
-                              color: theme.colorScheme.onPrimaryFixed),
+                          label: "Email",
+                          inputType: TextInputType.emailAddress,
+                          validator: (val) => val != null && val.contains('@')
+                              ? null
+                              : "Enter a valid email",
                         ),
                         SizedBox(height: 12),
-                        TextFormField(
+                        CustomTextField(
                           controller: _passwordController,
-                          decoration: InputDecoration(
-                            labelText: "Password",
-                            labelStyle: TextStyle(
-                                color: theme.colorScheme.onPrimaryFixed),
-                            border: OutlineInputBorder(),
-                            filled: true,
-                            fillColor: Colors.white,
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscurePassword ? Icons.visibility : Icons.visibility_off,
-                                color: Colors.grey.shade500,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
-                              },
-                            ),
-                          ),
-                          obscureText: _obscurePassword,
-                          validator: (val) => val != null && val.length >= 6 ? null : "Password must be at least 6 characters",
-                          style: TextStyle(
-                              color: theme.colorScheme.onPrimaryFixed),
+                          label: "Password",
+                          isPassword: true,
+                          validator: (val) => val != null && val.length >= 6
+                              ? null
+                              : "Password must be at least 6 characters",
                         ),
                         SizedBox(height: 20),
                         ElevatedButton(
@@ -149,10 +115,12 @@ class _SignupScreenState extends State<SignupScreen> {
                           children: [
                             Text("Already have an account?"),
                             TextButton(
-                              onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+                              onPressed: () => Navigator.pushReplacementNamed(
+                                  context, '/login'),
                               child: Text(
                                 "Log in",
-                                style: TextStyle(color: Theme.of(context).colorScheme.tertiary),
+                                style: TextStyle(
+                                    color: theme.colorScheme.tertiary),
                               ),
                             ),
                           ],

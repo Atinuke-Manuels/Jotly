@@ -15,12 +15,12 @@ class GeneralNotesScreen extends StatelessWidget {
         title: Text(
           'Quick Notes',
           style: theme.textTheme.titleLarge?.copyWith(
-            color: theme.colorScheme.onPrimary,
+            color: theme.colorScheme.tertiary,
             fontWeight: FontWeight.bold,
           ),
         ),
         centerTitle: true,
-        backgroundColor: theme.colorScheme.primary,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         leading: GestureDetector(
           onTap: () {
@@ -28,7 +28,7 @@ class GeneralNotesScreen extends StatelessWidget {
           },
           child: Icon(
             Icons.arrow_back,
-            color: theme.colorScheme.onPrimary,
+            color: theme.colorScheme.tertiary,
           ),
         ),
       ),

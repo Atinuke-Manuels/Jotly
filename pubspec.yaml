@@ -33,7 +33,7 @@ dependencies:
   provider: ^6.0.0
   shared_preferences: ^2.3.2
   intl: ^0.18.0
-  timezone: ^0.8.0
+  timezone: ^0.9.0
 
 
   # The following adds the Cupertino Icons font to your application.
@@ -42,12 +42,13 @@ dependencies:
   cloud_firestore: ^5.6.2
   firebase_core: ^3.12.0
   connectivity_plus: ^6.1.2
-  flutter_local_notifications: ^8.2.0
+  flutter_local_notifications: 13.0.0
   share: ^2.0.4
   share_plus: ^10.1.4
   flutter_secure_storage: ^9.2.4
   firebase_auth:
   google_fonts: ^6.2.1
+  flutter_launcher_icons: ^0.14.3
 
 
 dev_dependencies:
